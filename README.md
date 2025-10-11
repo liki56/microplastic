@@ -41,7 +41,7 @@ MiniProject/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/ibesuperv/Microplastics-detection.git
+https://github.com/liki56/microplastic.git
 cd Microplastics-detection
 ```
 ### 2. Install dependencies
