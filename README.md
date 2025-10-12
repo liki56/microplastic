@@ -41,7 +41,7 @@ MiniProject/
 
 ### 1. Clone the repository
 ```bash
-https://github.com/liki56/microplastic.git
+git clone https://github.com/ibesuperv/Microplastics-detection.git
 cd Microplastics-detection
 ```
 ### 2. Install dependencies
@@ -76,37 +76,3 @@ App will run at: [http://127.0.0.1:5000/](http://127.0.0.1:5000/)
 ## Demo  
  Check out the project in action:  
 [![Watch the video](https://img.shields.io/badge/Watch-Demo-blue?logo=vimeo)](https://vimeo.com/1117379901?share=copy)
-
----
-
-## Deployment
-
-### Local run (Windows PowerShell)
-```powershell
-python -m venv .venv
-. .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-$env:FLASK_DEBUG="1"  # optional
-$env:PORT="8080"      # optional
-python app.py
-```
-Then open `http://localhost:8080`.
-
-### Docker (recommended)
-Ensure the model weights exist at `model/train22/weights/best.pt`.
-
-Build the image:
-```powershell
-docker build -t microplastics:latest .
-```
-Run the container:
-```powershell
-docker run --rm -p 8080:8080 \
-  -e PORT=8080 -e HOST=0.0.0.0 \
-  -v ${PWD}/static/uploads:/app/static/uploads \
-  -v ${PWD}/static/results:/app/static/results \
-  microplastics:latest
-```
-Visit `http://localhost:8080`.
-
-Deploying to cloud (e.g., Azure Web App for Containers, AWS ECS, Fly.io) only requires pushing this image and setting `PORT` to 8080.
